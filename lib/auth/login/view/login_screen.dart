@@ -4,7 +4,6 @@ import 'package:shopflow/core/constants/app_colors.dart';
 import 'package:shopflow/core/constants/app_constants.dart';
 import 'package:shopflow/core/constants/app_languages.dart';
 import 'package:shopflow/core/utils/validation.dart';
-
 import '../../../core/components/app_common_button.dart';
 import '../../../core/components/app_common_textfield.dart';
 import '../../../core/components/app_social_button.dart';

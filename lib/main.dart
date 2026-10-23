@@ -31,9 +31,7 @@ Future<void> main() async {
 }
 
 Future<void> _initializeServices() async {
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
 
   await HiveService.initialize();
 
@@ -51,40 +49,28 @@ Future<void> _initializeNotifications() async {
 
   notificationService.listenNotificationTap();
 
-  await _handleInitialNotification(
-    notificationService,
-  );
-
+  await _handleInitialNotification(notificationService);
 }
 
 Future<void> _handleInitialNotification(
   NotificationService notificationService,
 ) async {
-  final message =
-      await notificationService.getInitialMessage();
+  final message = await notificationService.getInitialMessage();
 
   if (message == null) {
     return;
   }
-
-
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({
-    super.key,
-  });
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: AppProviders.providers,
       child: Consumer<SettingsViewModel>(
-        builder: (
-          context,
-          settingsViewModel,
-          child,
-        ) {
+        builder: (context, settingsViewModel, child) {
           return MaterialApp(
             title: 'ShopFlow',
             debugShowCheckedModeBanner: false,
@@ -98,14 +84,8 @@ class MyApp extends StatelessWidget {
 
             onGenerateRoute: AppRoutes.generateRoute,
 
-            builder: (
-              context,
-              child,
-            ) {
-              return NetworkWrapper(
-                child: child ??
-                    const SizedBox.shrink(),
-              );
+            builder: (context, child) {
+              return NetworkWrapper(child: child ?? const SizedBox.shrink());
             },
           );
         },

@@ -38,10 +38,12 @@ class RazorpayPaymentService implements PaymentGateway {
     String? orderId,
     required void Function(
       PaymentSuccessResult result,
-    ) onSuccess,
+    )
+    onSuccess,
     required void Function(
       String message,
-    ) onFailure,
+    )
+    onFailure,
   }) {
     _onSuccess = onSuccess;
     _onFailure = onFailure;
@@ -85,13 +87,13 @@ class RazorpayPaymentService implements PaymentGateway {
   void _handlePaymentSuccess(
     PaymentSuccessResponse response,
   ) {
-    _onSuccess?.call(
-      PaymentSuccessResult(
-        paymentId: response.paymentId,
-        orderId: response.orderId,
-        signature: response.signature,
-      ),
+    final result = PaymentSuccessResult(
+      paymentId: response.paymentId,
+      orderId: response.orderId,
+      signature: response.signature,
     );
+
+    _onSuccess?.call(result);
   }
 
   void _handlePaymentError(
