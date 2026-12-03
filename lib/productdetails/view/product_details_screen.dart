@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:shimmer/shimmer.dart';
 
 import '../../address/view/address_screen.dart';
@@ -50,6 +51,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     final viewModel = context.watch<ProductDetailsViewModel>();
 
     final product = viewModel.product;
+    
 
     if (product == null) {
       return Scaffold(
@@ -158,13 +160,14 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
-
+  final screenWidth = MediaQuery.of(context).size.width;
+  final isWeb = screenWidth > 600;
     return Column(
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
           child: AspectRatio(
-            aspectRatio: 1.05,
+            aspectRatio: isWeb ? 2.0 : 1.05,
             child: Stack(
               children: [
                 Container(
@@ -713,5 +716,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     );
   }
 
-  void _shareProduct(ProductModel product) {}
+  void _shareProduct(ProductModel product) {
+    
+    final link = 'https://shopflow-1d1e1.web.app/product?id=${product.id}';
+    Share.share('Check out this product: $link');
+    
+  }
 }

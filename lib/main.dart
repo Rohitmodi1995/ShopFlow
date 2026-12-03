@@ -11,8 +11,11 @@ import 'core/providers/app_providers.dart';
 import 'core/routes/app_routes.dart';
 import 'core/services/notification_service.dart';
 import 'core/theme/app_theme.dart';
+import 'core/utils/deep_link_handler.dart';
 import 'firebase_options.dart';
 import 'splash/splash_screen.dart';
+
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey<NavigatorState>();
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -62,8 +65,22 @@ Future<void> _handleInitialNotification(
   }
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends StatefulWidget {
   const MyApp({super.key});
+
+  @override
+  State<MyApp> createState() => _MyAppState();
+}
+
+class _MyAppState extends State<MyApp> {
+  late final DeepLinkHandler _deepLinkHandler;
+
+  @override
+  void initState() {
+    super.initState();
+    _deepLinkHandler = DeepLinkHandler(navigatorKey: navigatorKey);
+    _deepLinkHandler.init();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,6 +89,7 @@ class MyApp extends StatelessWidget {
       child: Consumer<SettingsViewModel>(
         builder: (context, settingsViewModel, child) {
           return MaterialApp(
+            navigatorKey: navigatorKey,
             title: 'ShopFlow',
             debugShowCheckedModeBanner: false,
             theme: AppTheme.lightTheme,
@@ -80,7 +98,8 @@ class MyApp extends StatelessWidget {
                 ? ThemeMode.dark
                 : ThemeMode.light,
 
-            home: const SplashScreen(),
+            
+            initialRoute: '/',
 
             onGenerateRoute: AppRoutes.generateRoute,
 

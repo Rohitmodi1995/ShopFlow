@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.app.shopflow",
+      "sha256_cert_fingerprints": [
+        "0B:A9:8F:E9:89:7C:AC:41:72:33:FD:11:FE:20:1B:DD:57:EC:BD:9A:D0:C8:A7:09:8A:77:97:2F:24:02:23:7F"
+      ]
+    }
+  }
+]

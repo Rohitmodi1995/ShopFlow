@@ -36,16 +36,15 @@ class CategoriesViewModel extends ChangeNotifier {
   List<ProductModel> get products =>
       _products;
 
-  List<ProductModel> get filteredProducts {
-    if (_selectedCategory == _allCategory) {
-      return _products;
-    }
-
-    return _products.where((product) {
-      return product.categoryId ==
-          _selectedCategory;
-    }).toList();
+List<ProductModel> get filteredProducts {
+  if (_selectedCategory == _allCategory) {
+    return _products;
   }
+
+  return _products.where((product) {
+    return product.categoryId.trim().toLowerCase() == _selectedCategory;
+  }).toList();
+}
 
   Future<void> initialize() async {
     _setLoading(true);

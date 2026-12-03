@@ -112,9 +112,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           return _categoryChip(
             context: context,
             title: category.name,
-            isSelected: viewModel.selectedCategory == category.id,
+         isSelected: viewModel.selectedCategory == category.name.trim().toLowerCase(),
             onTap: () {
-              viewModel.selectCategory(category.id);
+              viewModel.selectCategory(category.name.trim().toLowerCase());
             },
           );
         },
